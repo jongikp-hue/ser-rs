@@ -1,0 +1,1127 @@
+[
+ {
+  "dataset": "cifar10",
+  "sigma": 0.5,
+  "example_id": "cifar10:test:5345",
+  "K": 10,
+  "selection_hits": 71,
+  "expected": {
+   "ser_0.5": [
+    "Certified",
+    804
+   ],
+   "ser_1.0": [
+    "Below Target",
+    513
+   ],
+   "ser_1.5": [
+    "Below Target",
+    100
+   ],
+   "restart_0.5": [
+    "Certified",
+    321
+   ],
+   "restart_1.0": [
+    "Below Target",
+    590
+   ],
+   "restart_1.5": [
+    "Below Target",
+    148
+   ],
+   "pooled_0.5": [
+    "Certified",
+    988
+   ],
+   "pooled_1.0": [
+    "Below Target",
+    509
+   ],
+   "pooled_1.5": [
+    "Below Target",
+    100
+   ]
+  }
+ },
+ {
+  "dataset": "cifar10",
+  "sigma": 0.5,
+  "example_id": "cifar10:test:5101",
+  "K": 10,
+  "selection_hits": 78,
+  "expected": {
+   "ser_0.5": [
+    "Certified",
+    676
+   ],
+   "ser_1.0": [
+    "Below Target",
+    648
+   ],
+   "ser_1.5": [
+    "Below Target",
+    100
+   ],
+   "restart_0.5": [
+    "Certified",
+    427
+   ],
+   "restart_1.0": [
+    "Below Target",
+    710
+   ],
+   "restart_1.5": [
+    "Below Target",
+    205
+   ],
+   "pooled_0.5": [
+    "Certified",
+    678
+   ],
+   "pooled_1.0": [
+    "Below Target",
+    643
+   ],
+   "pooled_1.5": [
+    "Below Target",
+    100
+   ]
+  }
+ },
+ {
+  "dataset": "cifar10",
+  "sigma": 1.0,
+  "example_id": "cifar10:test:2130",
+  "K": 10,
+  "selection_hits": 57,
+  "expected": {
+   "ser_0.5": [
+    "Below Target",
+    280
+   ],
+   "ser_1.0": [
+    "Below Target",
+    100
+   ],
+   "ser_1.5": [
+    "Below Target",
+    100
+   ],
+   "restart_0.5": [
+    "Below Target",
+    370
+   ],
+   "restart_1.0": [
+    "Below Target",
+    121
+   ],
+   "restart_1.5": [
+    "Below Target",
+    111
+   ],
+   "pooled_0.5": [
+    "Below Target",
+    275
+   ],
+   "pooled_1.0": [
+    "Below Target",
+    100
+   ],
+   "pooled_1.5": [
+    "Below Target",
+    100
+   ]
+  }
+ },
+ {
+  "dataset": "cifar10",
+  "sigma": 1.0,
+  "example_id": "cifar10:test:2363",
+  "K": 10,
+  "selection_hits": 93,
+  "expected": {
+   "ser_0.5": [
+    "Certified",
+    100
+   ],
+   "ser_1.0": [
+    "Certified",
+    200
+   ],
+   "ser_1.5": [
+    "Certified",
+    8351
+   ],
+   "restart_0.5": [
+    "Certified",
+    142
+   ],
+   "restart_1.0": [
+    "Certified",
+    201
+   ],
+   "restart_1.5": [
+    "Certified",
+    8303
+   ],
+   "pooled_0.5": [
+    "Certified",
+    100
+   ],
+   "pooled_1.0": [
+    "Certified",
+    199
+   ],
+   "pooled_1.5": [
+    "Certified",
+    8511
+   ]
+  }
+ },
+ {
+  "dataset": "esc50",
+  "sigma": 0.005,
+  "example_id": "2-92627-A-27.wav",
+  "K": 50,
+  "selection_hits": 100,
+  "expected": {
+   "ser_0.5": [
+    "Certified",
+    100
+   ],
+   "ser_1.0": [
+    "Certified",
+    100
+   ],
+   "ser_1.5": [
+    "Certified",
+    214
+   ],
+   "restart_0.5": [
+    "Certified",
+    127
+   ],
+   "restart_1.0": [
+    "Certified",
+    157
+   ],
+   "restart_1.5": [
+    "Certified",
+    243
+   ],
+   "pooled_0.5": [
+    "Certified",
+    100
+   ],
+   "pooled_1.0": [
+    "Certified",
+    100
+   ],
+   "pooled_1.5": [
+    "Certified",
+    205
+   ]
+  }
+ },
+ {
+  "dataset": "esc50",
+  "sigma": 0.005,
+  "example_id": "2-94230-A-27.wav",
+  "K": 50,
+  "selection_hits": 99,
+  "expected": {
+   "ser_0.5": [
+    "Certified",
+    100
+   ],
+   "ser_1.0": [
+    "Certified",
+    105
+   ],
+   "ser_1.5": [
+    "Certified",
+    246
+   ],
+   "restart_0.5": [
+    "Certified",
+    127
+   ],
+   "restart_1.0": [
+    "Certified",
+    157
+   ],
+   "restart_1.5": [
+    "Certified",
+    243
+   ],
+   "pooled_0.5": [
+    "Certified",
+    100
+   ],
+   "pooled_1.0": [
+    "Certified",
+    100
+   ],
+   "pooled_1.5": [
+    "Certified",
+    249
+   ]
+  }
+ },
+ {
+  "dataset": "esc50",
+  "sigma": 0.005,
+  "example_id": "3-132830-A-32.wav",
+  "K": 50,
+  "selection_hits": 100,
+  "expected": {
+   "ser_0.5": [
+    "Certified",
+    100
+   ],
+   "ser_1.0": [
+    "Certified",
+    100
+   ],
+   "ser_1.5": [
+    "Certified",
+    214
+   ],
+   "restart_0.5": [
+    "Certified",
+    127
+   ],
+   "restart_1.0": [
+    "Certified",
+    157
+   ],
+   "restart_1.5": [
+    "Certified",
+    243
+   ],
+   "pooled_0.5": [
+    "Certified",
+    100
+   ],
+   "pooled_1.0": [
+    "Certified",
+    100
+   ],
+   "pooled_1.5": [
+    "Certified",
+    205
+   ]
+  }
+ },
+ {
+  "dataset": "esc50",
+  "sigma": 0.005,
+  "example_id": "3-170002-A-34.wav",
+  "K": 50,
+  "selection_hits": 100,
+  "expected": {
+   "ser_0.5": [
+    "Certified",
+    100
+   ],
+   "ser_1.0": [
+    "Certified",
+    100
+   ],
+   "ser_1.5": [
+    "Certified",
+    214
+   ],
+   "restart_0.5": [
+    "Certified",
+    127
+   ],
+   "restart_1.0": [
+    "Certified",
+    157
+   ],
+   "restart_1.5": [
+    "Certified",
+    243
+   ],
+   "pooled_0.5": [
+    "Certified",
+    100
+   ],
+   "pooled_1.0": [
+    "Certified",
+    100
+   ],
+   "pooled_1.5": [
+    "Certified",
+    205
+   ]
+  }
+ },
+ {
+  "dataset": "speech_commands",
+  "sigma": 0.0025,
+  "example_id": "go/e49428d9_nohash_3.wav",
+  "K": 12,
+  "selection_hits": 100,
+  "expected": {
+   "ser_0.5": [
+    "Certified",
+    100
+   ],
+   "ser_1.0": [
+    "Certified",
+    100
+   ],
+   "ser_1.5": [
+    "Certified",
+    193
+   ],
+   "restart_0.5": [
+    "Certified",
+    127
+   ],
+   "restart_1.0": [
+    "Certified",
+    157
+   ],
+   "restart_1.5": [
+    "Certified",
+    243
+   ],
+   "pooled_0.5": [
+    "Certified",
+    100
+   ],
+   "pooled_1.0": [
+    "Certified",
+    100
+   ],
+   "pooled_1.5": [
+    "Certified",
+    183
+   ]
+  }
+ },
+ {
+  "dataset": "speech_commands",
+  "sigma": 0.0025,
+  "example_id": "go/d5ca80c6_nohash_0.wav",
+  "K": 12,
+  "selection_hits": 100,
+  "expected": {
+   "ser_0.5": [
+    "Certified",
+    100
+   ],
+   "ser_1.0": [
+    "Certified",
+    100
+   ],
+   "ser_1.5": [
+    "Certified",
+    193
+   ],
+   "restart_0.5": [
+    "Certified",
+    127
+   ],
+   "restart_1.0": [
+    "Certified",
+    157
+   ],
+   "restart_1.5": [
+    "Certified",
+    243
+   ],
+   "pooled_0.5": [
+    "Certified",
+    100
+   ],
+   "pooled_1.0": [
+    "Certified",
+    100
+   ],
+   "pooled_1.5": [
+    "Certified",
+    183
+   ]
+  }
+ },
+ {
+  "dataset": "esc50",
+  "sigma": 0.005,
+  "example_id": "3-83527-A-4.wav",
+  "K": 50,
+  "selection_hits": 100,
+  "expected": {
+   "ser_0.5": [
+    "Certified",
+    100
+   ],
+   "ser_1.0": [
+    "Certified",
+    100
+   ],
+   "ser_1.5": [
+    "Certified",
+    214
+   ],
+   "restart_0.5": [
+    "Certified",
+    127
+   ],
+   "restart_1.0": [
+    "Certified",
+    157
+   ],
+   "restart_1.5": [
+    "Certified",
+    243
+   ],
+   "pooled_0.5": [
+    "Certified",
+    100
+   ],
+   "pooled_1.0": [
+    "Certified",
+    100
+   ],
+   "pooled_1.5": [
+    "Certified",
+    205
+   ]
+  }
+ },
+ {
+  "dataset": "esc50",
+  "sigma": 0.005,
+  "example_id": "3-145382-A-1.wav",
+  "K": 50,
+  "selection_hits": 100,
+  "expected": {
+   "ser_0.5": [
+    "Certified",
+    100
+   ],
+   "ser_1.0": [
+    "Certified",
+    100
+   ],
+   "ser_1.5": [
+    "Certified",
+    214
+   ],
+   "restart_0.5": [
+    "Certified",
+    127
+   ],
+   "restart_1.0": [
+    "Certified",
+    157
+   ],
+   "restart_1.5": [
+    "Certified",
+    243
+   ],
+   "pooled_0.5": [
+    "Certified",
+    100
+   ],
+   "pooled_1.0": [
+    "Certified",
+    100
+   ],
+   "pooled_1.5": [
+    "Certified",
+    205
+   ]
+  }
+ },
+ {
+  "dataset": "esc50",
+  "sigma": 0.005,
+  "example_id": "1-46040-A-14.wav",
+  "K": 50,
+  "selection_hits": 66,
+  "expected": {
+   "ser_0.5": [
+    "Certified",
+    4624
+   ],
+   "ser_1.0": [
+    "Below Target",
+    126
+   ],
+   "ser_1.5": [
+    "Below Target",
+    100
+   ],
+   "restart_0.5": [
+    "Certified",
+    2379
+   ],
+   "restart_1.0": [
+    "Below Target",
+    332
+   ],
+   "restart_1.5": [
+    "Below Target",
+    155
+   ],
+   "pooled_0.5": [
+    "Certified",
+    5462
+   ],
+   "pooled_1.0": [
+    "Below Target",
+    100
+   ],
+   "pooled_1.5": [
+    "Below Target",
+    100
+   ]
+  }
+ },
+ {
+  "dataset": "esc50",
+  "sigma": 0.005,
+  "example_id": "1-21189-A-10.wav",
+  "K": 50,
+  "selection_hits": 100,
+  "expected": {
+   "ser_0.5": [
+    "Certified",
+    100
+   ],
+   "ser_1.0": [
+    "Certified",
+    100
+   ],
+   "ser_1.5": [
+    "Certified",
+    214
+   ],
+   "restart_0.5": [
+    "Certified",
+    127
+   ],
+   "restart_1.0": [
+    "Certified",
+    157
+   ],
+   "restart_1.5": [
+    "Certified",
+    243
+   ],
+   "pooled_0.5": [
+    "Certified",
+    100
+   ],
+   "pooled_1.0": [
+    "Certified",
+    100
+   ],
+   "pooled_1.5": [
+    "Certified",
+    205
+   ]
+  }
+ },
+ {
+  "dataset": "speech_commands",
+  "sigma": 0.00125,
+  "example_id": "right/cd85758f_nohash_0.wav",
+  "K": 12,
+  "selection_hits": 100,
+  "expected": {
+   "ser_0.5": [
+    "Certified",
+    100
+   ],
+   "ser_1.0": [
+    "Certified",
+    100
+   ],
+   "ser_1.5": [
+    "Certified",
+    193
+   ],
+   "restart_0.5": [
+    "Certified",
+    127
+   ],
+   "restart_1.0": [
+    "Certified",
+    157
+   ],
+   "restart_1.5": [
+    "Certified",
+    243
+   ],
+   "pooled_0.5": [
+    "Certified",
+    100
+   ],
+   "pooled_1.0": [
+    "Certified",
+    100
+   ],
+   "pooled_1.5": [
+    "Certified",
+    183
+   ]
+  }
+ },
+ {
+  "dataset": "speech_commands",
+  "sigma": 0.00125,
+  "example_id": "right/f292725f_nohash_0.wav",
+  "K": 12,
+  "selection_hits": 100,
+  "expected": {
+   "ser_0.5": [
+    "Certified",
+    100
+   ],
+   "ser_1.0": [
+    "Certified",
+    100
+   ],
+   "ser_1.5": [
+    "Certified",
+    193
+   ],
+   "restart_0.5": [
+    "Certified",
+    127
+   ],
+   "restart_1.0": [
+    "Certified",
+    157
+   ],
+   "restart_1.5": [
+    "Certified",
+    243
+   ],
+   "pooled_0.5": [
+    "Certified",
+    100
+   ],
+   "pooled_1.0": [
+    "Certified",
+    100
+   ],
+   "pooled_1.5": [
+    "Certified",
+    183
+   ]
+  }
+ },
+ {
+  "dataset": "cifar10",
+  "sigma": 0.25,
+  "example_id": "cifar10:test:1055",
+  "K": 10,
+  "selection_hits": 89,
+  "expected": {
+   "ser_0.5": [
+    "Certified",
+    114
+   ],
+   "ser_1.0": [
+    "Certified",
+    943
+   ],
+   "ser_1.5": [
+    "Below Target",
+    650
+   ],
+   "restart_0.5": [
+    "Certified",
+    211
+   ],
+   "restart_1.0": [
+    "Certified",
+    928
+   ],
+   "restart_1.5": [
+    "Below Target",
+    654
+   ],
+   "pooled_0.5": [
+    "Certified",
+    101
+   ],
+   "pooled_1.0": [
+    "Certified",
+    982
+   ],
+   "pooled_1.5": [
+    "Below Target",
+    580
+   ]
+  }
+ },
+ {
+  "dataset": "cifar10",
+  "sigma": 0.25,
+  "example_id": "cifar10:test:914",
+  "K": 10,
+  "selection_hits": 85,
+  "expected": {
+   "ser_0.5": [
+    "Certified",
+    162
+   ],
+   "ser_1.0": [
+    "Certified",
+    3251
+   ],
+   "ser_1.5": [
+    "Below Target",
+    310
+   ],
+   "restart_0.5": [
+    "Certified",
+    181
+   ],
+   "restart_1.0": [
+    "Certified",
+    3177
+   ],
+   "restart_1.5": [
+    "Below Target",
+    372
+   ],
+   "pooled_0.5": [
+    "Certified",
+    145
+   ],
+   "pooled_1.0": [
+    "Certified",
+    3389
+   ],
+   "pooled_1.5": [
+    "Below Target",
+    278
+   ]
+  }
+ },
+ {
+  "dataset": "speech_commands",
+  "sigma": 0.005,
+  "example_id": "right/9a69672b_nohash_1.wav",
+  "K": 12,
+  "selection_hits": 100,
+  "expected": {
+   "ser_0.5": [
+    "Certified",
+    100
+   ],
+   "ser_1.0": [
+    "Certified",
+    100
+   ],
+   "ser_1.5": [
+    "Certified",
+    193
+   ],
+   "restart_0.5": [
+    "Certified",
+    127
+   ],
+   "restart_1.0": [
+    "Certified",
+    157
+   ],
+   "restart_1.5": [
+    "Certified",
+    243
+   ],
+   "pooled_0.5": [
+    "Certified",
+    100
+   ],
+   "pooled_1.0": [
+    "Certified",
+    100
+   ],
+   "pooled_1.5": [
+    "Certified",
+    183
+   ]
+  }
+ },
+ {
+  "dataset": "speech_commands",
+  "sigma": 0.005,
+  "example_id": "right/b97c9f77_nohash_4.wav",
+  "K": 12,
+  "selection_hits": 100,
+  "expected": {
+   "ser_0.5": [
+    "Certified",
+    100
+   ],
+   "ser_1.0": [
+    "Certified",
+    100
+   ],
+   "ser_1.5": [
+    "Certified",
+    193
+   ],
+   "restart_0.5": [
+    "Certified",
+    127
+   ],
+   "restart_1.0": [
+    "Certified",
+    157
+   ],
+   "restart_1.5": [
+    "Certified",
+    243
+   ],
+   "pooled_0.5": [
+    "Certified",
+    100
+   ],
+   "pooled_1.0": [
+    "Certified",
+    100
+   ],
+   "pooled_1.5": [
+    "Certified",
+    183
+   ]
+  }
+ },
+ {
+  "dataset": "esc50",
+  "sigma": 0.0025,
+  "example_id": "4-161105-B-47.wav",
+  "K": 50,
+  "selection_hits": 100,
+  "expected": {
+   "ser_0.5": [
+    "Certified",
+    100
+   ],
+   "ser_1.0": [
+    "Certified",
+    100
+   ],
+   "ser_1.5": [
+    "Certified",
+    214
+   ],
+   "restart_0.5": [
+    "Certified",
+    127
+   ],
+   "restart_1.0": [
+    "Certified",
+    157
+   ],
+   "restart_1.5": [
+    "Certified",
+    243
+   ],
+   "pooled_0.5": [
+    "Certified",
+    100
+   ],
+   "pooled_1.0": [
+    "Certified",
+    100
+   ],
+   "pooled_1.5": [
+    "Certified",
+    205
+   ]
+  }
+ },
+ {
+  "dataset": "esc50",
+  "sigma": 0.0025,
+  "example_id": "4-251645-A-49.wav",
+  "K": 50,
+  "selection_hits": 100,
+  "expected": {
+   "ser_0.5": [
+    "Certified",
+    100
+   ],
+   "ser_1.0": [
+    "Certified",
+    100
+   ],
+   "ser_1.5": [
+    "Certified",
+    214
+   ],
+   "restart_0.5": [
+    "Certified",
+    127
+   ],
+   "restart_1.0": [
+    "Certified",
+    157
+   ],
+   "restart_1.5": [
+    "Certified",
+    243
+   ],
+   "pooled_0.5": [
+    "Certified",
+    100
+   ],
+   "pooled_1.0": [
+    "Certified",
+    100
+   ],
+   "pooled_1.5": [
+    "Certified",
+    205
+   ]
+  }
+ },
+ {
+  "dataset": "cifar10",
+  "sigma": 0.5,
+  "example_id": "cifar10:test:7822",
+  "K": 10,
+  "selection_hits": 39,
+  "expected": {
+   "ser_0.5": [
+    "Below Target",
+    100
+   ],
+   "ser_1.0": [
+    "Below Target",
+    100
+   ],
+   "ser_1.5": [
+    "Below Target",
+    100
+   ],
+   "restart_0.5": [
+    "Below Target",
+    158
+   ],
+   "restart_1.0": [
+    "Below Target",
+    120
+   ],
+   "restart_1.5": [
+    "Below Target",
+    111
+   ],
+   "pooled_0.5": [
+    "Below Target",
+    100
+   ],
+   "pooled_1.0": [
+    "Below Target",
+    100
+   ],
+   "pooled_1.5": [
+    "Below Target",
+    100
+   ]
+  }
+ },
+ {
+  "dataset": "cifar10",
+  "sigma": 0.5,
+  "example_id": "cifar10:test:7858",
+  "K": 10,
+  "selection_hits": 88,
+  "expected": {
+   "ser_0.5": [
+    "Certified",
+    144
+   ],
+   "ser_1.0": [
+    "Certified",
+    37998
+   ],
+   "ser_1.5": [
+    "Below Target",
+    337
+   ],
+   "restart_0.5": [
+    "Certified",
+    234
+   ],
+   "restart_1.0": [
+    "Certified",
+    27701
+   ],
+   "restart_1.5": [
+    "Below Target",
+    381
+   ],
+   "pooled_0.5": [
+    "Certified",
+    111
+   ],
+   "pooled_1.0": [
+    "Certified",
+    41158
+   ],
+   "pooled_1.5": [
+    "Below Target",
+    337
+   ]
+  }
+ },
+ {
+  "dataset": "cifar10",
+  "sigma": 1.0,
+  "example_id": "cifar10:test:9562",
+  "K": 10,
+  "selection_hits": 83,
+  "expected": {
+   "ser_0.5": [
+    "Certified",
+    135
+   ],
+   "ser_1.0": [
+    "Certified",
+    295
+   ],
+   "ser_1.5": [
+    "Below Target",
+    528
+   ],
+   "restart_0.5": [
+    "Certified",
+    135
+   ],
+   "restart_1.0": [
+    "Certified",
+    278
+   ],
+   "restart_1.5": [
+    "Below Target",
+    701
+   ],
+   "pooled_0.5": [
+    "Certified",
+    136
+   ],
+   "pooled_1.0": [
+    "Undecided",
+    100100
+   ],
+   "pooled_1.5": [
+    "Below Target",
+    483
+   ]
+  }
+ }
+]

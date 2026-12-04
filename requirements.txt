@@ -1,0 +1,7 @@
+# CPU / CUDA. On Trainium use the Neuron venv from the AWS Deep Learning AMI (torch + torch-neuronx)
+# and install only the extra packages: pip install numpy scipy torchvision pytest
+torch>=2.1
+torchvision
+numpy
+scipy
+pytest

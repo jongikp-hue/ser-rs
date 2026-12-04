@@ -1,0 +1,21 @@
+# data, downloads, models and outputs
+raw/
+data/
+manifests/
+checkpoints/
+results/
+*.pt
+!tests/fixtures/*
+# credentials
+*.pem
+*.key
+.env
+# python
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.venv/
+# Neuron compiler cache and logs
+neuron-compile-cache/
+*.neff
+log-neuron-cc.txt
