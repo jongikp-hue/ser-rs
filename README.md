@@ -104,6 +104,8 @@ Measured on trn2.3xlarge, one NeuronCore, float32:
 | CNN (Speech Commands) | 128 | 1.5 × 10⁻⁵ | 100% | 695 | 23 min |
 | CRNN with `UnrolledGRU` (ESC-50) | 16 | 4.3 × 10⁻⁶ | 100% | 275 | 1 min |
 
+Training also runs on one NeuronCore: `scripts/train.py --job 0 --device neuron --epochs 2` (ResNet-20, CIFAR-10, batch 128, noise-augmented) took 172 s for the first epoch including compilation and 49 s for the second (about 920 images/s with host-side augmentation), reaching 45.6% smoothed validation accuracy after two epochs. The full 200-epoch schedule takes about 3 hours per model.
+
 Compiled graphs are cached, so later runs start immediately. An end-to-end run of `scripts/certify.py --job 0 --device neuron` (CIFAR-10, 50 inputs, SER-RS, Restart and Pooled-only) takes 0.3–1.5 s per input.
 
 The first call compiles the model with `neuronx-cc`; later runs reuse the compiled graph from the Neuron cache. To use all four NeuronCores, run one process per core, e.g. `NEURON_RT_VISIBLE_CORES=0 python scripts/certify.py --job 0 ...` and so on for cores 1–3.
