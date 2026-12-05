@@ -44,7 +44,7 @@ SER-RS uses 0.2–29.7% fewer forward passes than Restart and 2.0–29.2% fewer 
 git clone https://github.com/jongikp-hue/ser-rs.git
 cd ser-rs
 pip install -r requirements.txt      # CPU or CUDA
-python -m pytest -q                  # 34 tests, about 2 minutes on CPU
+python -m pytest -q                  # 37 tests, about 2 minutes on CPU
 ```
 
 On a Trainium instance, use the PyTorch Neuron virtual environment that ships with the AWS Deep Learning AMI for Neuron and add the few extra packages:
@@ -91,6 +91,8 @@ All scripts take `--device neuron` (or `auto`, which picks Neuron when a NeuronC
 |---|---|
 | Static shapes | Every batch has the same size (512 / 128 / 16 for CIFAR-10 / Speech Commands / ESC-50); the last batch is padded. Neuron compiles one graph per shape and caches it. |
 | Complex numbers | The audio front end computes the STFT power spectrum with a strided real convolution (`LogMelFrontend(backend="conv")`) instead of `torch.stft`; the two agree to about 10⁻⁶ and load the same checkpoints. |
+| Recurrent layer | The Neuron compiler has no fused GRU kernel, so the ESC-50 model uses `UnrolledGRU`, a hand-written bidirectional GRU with the same equations and parameter names as `nn.GRU`. It loads the same checkpoints and agrees with `nn.GRU` to about 10⁻⁶. |
+| Strided slicing | The ResNet-20 shortcut is written with reshape/select and concatenation instead of a strided slice and `pad`; the values are bit-identical, and the gradient compiles on Neuron. |
 | Noise | Gaussian noise is drawn on the host from a per-input seed, so a given seed gives the same noisy inputs on CPU, GPU and Trainium. |
 | Batches | The rest of the batch that holds the selection samples is used as the first post-selection samples. `cost` (n₀ + t, as in the paper) and `drawn` (forward passes actually run) are reported separately. |
 
@@ -98,7 +100,11 @@ Measured on trn2.3xlarge, one NeuronCore, float32:
 
 | Model | Batch | Max logit difference vs. CPU | Same label as CPU | Noisy samples / s | First compile |
 |---|---|---|---|---|---|
-| ResNet-20 (CIFAR-10) | 512 | 5.7 × 10⁻⁶ | 100% | 1,832 | 15 min (cached afterwards) |
+| ResNet-20 (CIFAR-10) | 512 | 5.7 × 10⁻⁶ | 100% | 1,832 | 15 min |
+| CNN (Speech Commands) | 128 | 1.5 × 10⁻⁵ | 100% | 695 | 23 min |
+| CRNN with `UnrolledGRU` (ESC-50) | 16 | 4.3 × 10⁻⁶ | 100% | 275 | 1 min |
+
+Compiled graphs are cached, so later runs start immediately. An end-to-end run of `scripts/certify.py --job 0 --device neuron` (CIFAR-10, 50 inputs, SER-RS, Restart and Pooled-only) takes 0.3–1.5 s per input.
 
 The first call compiles the model with `neuronx-cc`; later runs reuse the compiled graph from the Neuron cache. To use all four NeuronCores, run one process per core, e.g. `NEURON_RT_VISIBLE_CORES=0 python scripts/certify.py --job 0 ...` and so on for cores 1–3.
 

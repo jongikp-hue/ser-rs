@@ -50,7 +50,7 @@ def main() -> None:
     bundle_name = f"esc50_fold{job.fold}.pt" if job.dataset == "esc50" else f"{job.dataset}.pt"
     bundle = torch.load(Path(args.data) / bundle_name, map_location="cpu", weights_only=False, mmap=True)
     model = build_for_job(job, ckpt["preprocessing"]["mean"], ckpt["preprocessing"]["std"],
-                          "conv" if device.type == "neuron" else "stft")
+                          neuron=device.type == "neuron")
     model.load_state_dict(ckpt["model_state"])
     model = compile_for(freeze_for_inference(model).to(device), device)
     clf = NoisyClassifier(model, device, args.batch_size or BATCH[job.dataset])

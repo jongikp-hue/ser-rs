@@ -31,10 +31,17 @@ class OptionAShortcut(nn.Module):
         self.stride = stride
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
-        x = x[:, :, ::self.stride, ::self.stride]
+        # Same values as x[:, :, ::stride, ::stride] followed by zero channel padding, written with
+        # reshape/select and concatenation: the gradient of a strided slice is an interior pad,
+        # which the Neuron compiler rejects when training.
+        b, c, h, w = x.shape
+        s = self.stride
+        x = x.reshape(b, c, h // s, s, w // s, s)[:, :, :, 0, :, 0]
         difference = self.out_channels - self.in_channels
         before = difference // 2
-        return nn.functional.pad(x, (0, 0, 0, 0, before, difference - before))
+        zeros = x.new_zeros(b, before, h // s, w // s)
+        tail = x.new_zeros(b, difference - before, h // s, w // s)
+        return torch.cat([zeros, x, tail], dim=1)
 
 
 class ResNet20(nn.Module):
@@ -90,12 +97,61 @@ class SpeechCNN(nn.Module):
         return self.classifier(self.dropout(features))
 
 
+class UnrolledGRU(nn.Module):
+    """Bidirectional single-layer GRU written with matrix products and elementwise gates.
+
+    It computes exactly the recurrence of ``nn.GRU`` (gate order r, z, n) and uses the same
+    parameter names, so checkpoints of either module load into the other. The loop over time is
+    unrolled when the model is compiled, which avoids the fused GRU kernel that the Neuron
+    compiler does not support. Input and output are batch-first.
+    """
+
+    def __init__(self, input_size: int, hidden_size: int):
+        super().__init__()
+        self.hidden_size = hidden_size
+        for suffix in ("_l0", "_l0_reverse"):
+            self.register_parameter("weight_ih" + suffix, nn.Parameter(torch.empty(3 * hidden_size, input_size)))
+            self.register_parameter("weight_hh" + suffix, nn.Parameter(torch.empty(3 * hidden_size, hidden_size)))
+            self.register_parameter("bias_ih" + suffix, nn.Parameter(torch.empty(3 * hidden_size)))
+            self.register_parameter("bias_hh" + suffix, nn.Parameter(torch.empty(3 * hidden_size)))
+        bound = hidden_size ** -0.5                      # same initialisation as nn.GRU
+        for parameter in self.parameters():
+            nn.init.uniform_(parameter, -bound, bound)
+
+    def _direction(self, x: torch.Tensor, suffix: str, reverse: bool) -> torch.Tensor:
+        w_hh, b_hh = getattr(self, "weight_hh" + suffix), getattr(self, "bias_hh" + suffix)
+        gates_x = nn.functional.linear(x, getattr(self, "weight_ih" + suffix), getattr(self, "bias_ih" + suffix))
+        h = x.new_zeros(x.shape[0], self.hidden_size)
+        steps = range(x.shape[1] - 1, -1, -1) if reverse else range(x.shape[1])
+        outputs = [h] * x.shape[1]
+        for t in steps:
+            x_r, x_z, x_n = gates_x[:, t].chunk(3, dim=1)
+            h_r, h_z, h_n = nn.functional.linear(h, w_hh, b_hh).chunk(3, dim=1)
+            r = torch.sigmoid(x_r + h_r)
+            z = torch.sigmoid(x_z + h_z)
+            n = torch.tanh(x_n + r * h_n)
+            h = (1 - z) * n + z * h
+            outputs[t] = h
+        return torch.stack(outputs, dim=1)
+
+    def forward(self, x: torch.Tensor):
+        out = torch.cat([self._direction(x, "_l0", False), self._direction(x, "_l0_reverse", True)], dim=2)
+        return out, None
+
+
 class ESC50CRNN(nn.Module):
-    def __init__(self, frontend: LogMelFrontend | None = None):
+    """``recurrent="torch"`` uses nn.GRU; ``recurrent="unrolled"`` uses UnrolledGRU (for Neuron)."""
+
+    def __init__(self, frontend: LogMelFrontend | None = None, recurrent: str = "torch"):
         super().__init__()
         self.frontend = frontend or LogMelFrontend()
         self.blocks = nn.Sequential(ConvBlock(1, 32), ConvBlock(32, 64), ConvBlock(64, 128))
-        self.gru = nn.GRU(128, 128, batch_first=True, bidirectional=True)
+        if recurrent == "torch":
+            self.gru = nn.GRU(128, 128, batch_first=True, bidirectional=True)
+        elif recurrent == "unrolled":
+            self.gru = UnrolledGRU(128, 128)
+        else:
+            raise ValueError(f"unknown recurrent backend: {recurrent}")
         self.dropout = nn.Dropout(0.2)
         self.classifier = nn.Linear(256, 50)
 

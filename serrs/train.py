@@ -52,10 +52,15 @@ def load_jobs(path: str | Path) -> list[Job]:
     return [Job.from_dict(row) for row in json.loads(Path(path).read_text())]
 
 
-def build_for_job(job: Job, mean: torch.Tensor, std: torch.Tensor, stft_backend: str = "stft") -> nn.Module:
+def build_for_job(job: Job, mean: torch.Tensor, std: torch.Tensor, neuron: bool = False) -> nn.Module:
+    """``neuron=True`` swaps in the Neuron-friendly STFT (convolution) and GRU (unrolled); the
+    parameters are the same, so checkpoints load either way."""
     if job.architecture == "resnet20":
         return build_model("resnet20", mean=mean, std=std)
-    return build_model(job.architecture, frontend=LogMelFrontend(mean, std, backend=stft_backend))
+    frontend = LogMelFrontend(mean, std, backend="conv" if neuron else "stft")
+    if job.architecture == "esc50_crnn":
+        return build_model("esc50_crnn", frontend=frontend, recurrent="unrolled" if neuron else "torch")
+    return build_model(job.architecture, frontend=frontend)
 
 
 def learning_rate(epoch: int, epochs: int, initial: float, minimum: float, warmup: int) -> float:
@@ -109,8 +114,8 @@ def train(job: Job, bundle_path: str | Path, output: str | Path, device: torch.d
     bundle = torch.load(bundle_path, map_location="cpu", weights_only=False, mmap=True)
     settings = dict(job.train)
     epochs = epochs or settings["epochs"]
-    backend = "conv" if device.type == "neuron" else "stft"
-    model = build_for_job(job, bundle["normalization_mean"], bundle["normalization_std"], backend).to(device)
+    model = build_for_job(job, bundle["normalization_mean"], bundle["normalization_std"],
+                          neuron=device.type == "neuron").to(device)
     if settings["optimizer"] == "sgd":
         optimizer = torch.optim.SGD(model.parameters(), lr=settings["lr"], momentum=settings["momentum"],
                                     weight_decay=settings["weight_decay"])
