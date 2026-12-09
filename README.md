@@ -36,7 +36,7 @@ Mean forward passes per input at the target radius R₀ = σ (n₀ = 100, budget
 
 <p align="center"><img src="docs/savings_vs_restart.png" width="80%" alt="Forward passes saved relative to Restart"></p>
 
-SER-RS uses 0.2–29.7% fewer forward passes than Restart and 2.0–29.2% fewer than RS-CS, with 99.97% of outcomes identical to Restart. The paper's experiments were run on NVIDIA GPUs; this repository reproduces the pipeline on Trainium2 (see below).
+SER-RS uses 0.2–29.7% fewer forward passes than Restart, 2.0–29.2% fewer than RS-CS and 0.2–12.3% fewer than Pooled-only, with 99.97% of outcomes identical to Restart. The paper's experiments were run on NVIDIA GPUs; this repository reproduces the pipeline on Trainium2 (see below).
 
 ## Installation
 
