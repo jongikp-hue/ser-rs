@@ -3,7 +3,7 @@
 **Jong-Ik Park, Shreyas Chaudhari, José M. F. Moura, Carlee Joe-Wong**
 Carnegie Mellon University
 
-[Paper (arXiv, coming soon)](#) · [Code](https://github.com/jongikp-hue/ser-rs) · [Citation](#citation)
+[Paper (arXiv:2612.15797)](https://arxiv.org/abs/2612.15797) · [Code](https://github.com/jongikp-hue/ser-rs) · [Citation](#citation)
 
 Randomized smoothing certifies that a classifier's prediction cannot change within an ℓ₂ radius, at the price of many forward passes on Gaussian-noisy copies of the input. The standard procedure uses one set of noisy predictions to **select** a class and a fresh set to **certify** it, and discards the selection set. **SER-RS** keeps it. For a target radius fixed in advance, it accumulates evidence that stays valid at every sample size, corrects that evidence for the choice of class by a factor that depends only on the number of classes, and stops as soon as it can claim that the radius is certified or that it cannot be. A false claim has probability at most α for any selection rule, and the certificate is unchanged.
 
@@ -138,8 +138,12 @@ tests/              unit tests and the paper-replay fixture
 @article{park2026serrs,
   title   = {{SER-RS}: Selection-Evidence Recycling for Randomized Smoothing},
   author  = {Park, Jong-Ik and Chaudhari, Shreyas and Moura, Jos{\'e} M. F. and Joe-Wong, Carlee},
-  journal = {arXiv preprint},
-  year    = {2026}
+  journal = {arXiv preprint arXiv:2612.15797},
+  year    = {2026},
+  eprint  = {2612.15797},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url     = {https://arxiv.org/abs/2612.15797}
 }
 ```
 
